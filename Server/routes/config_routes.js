@@ -1,0 +1,6 @@
+;
+
+
+exports.routesInit = (app) => {
+
+}
