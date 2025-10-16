@@ -5,6 +5,10 @@ const {config} = require("../config/secret")
 main().catch(err => console.log(err));
 
 async function main() {
-  await mongoose.connect(config.dbConnection);
-console.log("mongo connect started");
+mongoose.connect(config.dbConnection)
+  .then(() => {
+    console.log('MongoDB connected');
+    console.log('Database name:', mongoose.connection.name); 
+  })
+  .catch(err => console.error('MongoDB connection error:', err));
 }
